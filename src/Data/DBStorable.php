@@ -75,12 +75,12 @@ abstract class DBStorable {
     public function fetchKey($key, $value) {
         if (is_bool($this->$key)) {
             $this->$key = ((int)$value == 1);
-		} elseif (is_array($this->$key)) {
-			$this->$key = json_decode($value, true);
-			if (!is_array($this->$key)) {
-				$this->$key = array();
-			}
-		} else {
+        } elseif (is_array($this->$key)) {
+                $this->$key = json_decode($value, true);
+                if (!is_array($this->$key)) {
+                        $this->$key = [];
+                }
+        } else {
             $this->$key = $value;
         }
     }

@@ -76,7 +76,7 @@ class DB extends mysqli {
             $commentMode = self::ARR_QUOTE_ESCAPE;
 		}
         
-        $sqlResult = array();
+        $sqlResult = [];
         
         foreach ($sql as $k => $v) {
             $val = $this->real_escape_string($v);
@@ -132,7 +132,7 @@ class DB extends mysqli {
      */
     public function fetchAll($query, $keyColumn = '', $removeKeyColumn = false) {
         $r = $this->select($query);
-        $result = array();
+        $result = [];
 
         if ($keyColumn == '') {
             for ($i = 0; $i < $r->num_rows; $i++) {
@@ -178,15 +178,14 @@ class DB extends mysqli {
         $a = null;
         
         if ($result !== false) {
-            $a = array();
+            $a = [];
             for ($i = 0; $i < $result->num_rows; $i++) {
                 $row = $result->fetch_array(MYSQLI_NUM);
                 if (count($row) > 1) {
                     $a[$row[0]] = $row[1];
-				}
-                else {
+                } else {
                     $a[$row[0]] = $row[0];
-				}
+                }
             }
         }
         
@@ -214,7 +213,7 @@ class DB extends mysqli {
      */
     public function fetchSingle($query) {
         $r = $this->select($query);
-        $a = array();
+        $a = [];
 
         for ($i = 0; $i < $r->num_rows; $i++) {
             $row = $r->fetch_array(MYSQLI_NUM);
@@ -241,7 +240,7 @@ class DB extends mysqli {
      */
     public function objInsert(DBStorable $obj, $mode = self::MODE_INSERT, $delayed = false) {
         $vars = $obj->getVars();
-        $set = array();
+        $set = [];
         
         foreach ($vars as $var) {
             $set['`' . $var . '`'] = $obj->serializeVar($var, $this);
@@ -262,8 +261,8 @@ class DB extends mysqli {
         
         $vars = $obj->getVars();
         $keys = $obj->getKeyVars();
-        $values = array();
-        $updValues = array();
+        $values = [];
+        $updValues = [];
         
         foreach ($vars as $var) {
             $values["`" . $var . "`"] = $obj->serializeVar($var, $this);
@@ -285,7 +284,7 @@ class DB extends mysqli {
      * @return  boolean см. DB::update
      */
     public function objUpdate(DBStorable $obj, $fields) {
-        $set = array();
+        $set = [];
 
         if (!is_array($fields)) {
             $fields = array($fields);
@@ -369,7 +368,7 @@ class DB extends mysqli {
      * @return  boolean     всегда <b>TRUE</b>
      */
     public function objIncrement(DBStorable $object, array $fields) {
-        $vars = array();
+        $vars = [];
         foreach ($fields as $field => $delta) {
             if (property_exists($object, $field) && is_numeric($object->$field) && $delta != 0) {
                 $object->$field += $delta;
@@ -392,7 +391,7 @@ class DB extends mysqli {
     private function getKeyWhere(DBStorable $obj) {
         $keys = $obj->getKeyVars();
         
-        $and = array();
+        $and = [];
         foreach ($keys as $k) {
             $and[$k] = "`" . $k . "`=" . $obj->serializeVar($k, $this);
         }
@@ -458,7 +457,7 @@ class DB extends mysqli {
      */
     public function update($table, array $set, $where = '', $limit = 0) {
         if (count($set) > 0) {
-            $setA = array();
+            $setA = [];
             foreach ($set as $k => $v) {
                 $setA[] = $k . " = " . $v;
             }

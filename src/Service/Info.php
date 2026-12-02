@@ -69,7 +69,7 @@ class Info {
         if (!array_key_exists(self::FIELD_ARGS, $info)) {
             throw new InvalidArgumentException('Property [' . self::FIELD_ARGS . '] not defined');
         }
-        $this->arguments = array();
+        $this->arguments = [];
         if (!is_array($info[self::FIELD_ARGS])) {
             $this->arguments = [$info[self::FIELD_ARGS]];
         } else {

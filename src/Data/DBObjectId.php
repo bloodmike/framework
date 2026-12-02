@@ -73,7 +73,7 @@ abstract class DBObjectId extends DBStorable implements BufferElementInterface {
      * @return  array список идентификаторов 
      */
     public static function extractIds(array $list) {
-        $ids = array();
+        $ids = [];
         foreach ($list as $obj) {
             if ($obj instanceof DBObjectId) {
                 $ids[] = $obj->getId();

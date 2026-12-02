@@ -53,8 +53,8 @@ class Container {
         }
         $this->Config = new Config($configSrc);
         $this->services = ($services !== null) ? $services : require_once('./services.php');
-        $this->instances = array();
-		$this->customServices = array();
+        $this->instances = [];
+        $this->customServices = [];
         
         if (!is_array($this->services)) {
             throw new InvalidArgumentException('Не удалось загрузить описание сервисов');
@@ -83,7 +83,7 @@ class Container {
      * @return $this
      */
     public function clear() {
-        $this->instances = array();
+        $this->instances = [];
         return $this;
     }
 	

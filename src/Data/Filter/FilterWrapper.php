@@ -35,7 +35,7 @@ class FilterWrapper {
      * Список сортировок, попадающих в ORDER BY
      * @var array
      */
-    protected $orderBy = array();
+    protected $orderBy = [];
     
     /**
      * Кешировать ли запрос (дописывается SQL_NO_CACHE)
@@ -97,7 +97,7 @@ class FilterWrapper {
      * @return static
      */
     public function clearOrderBy() {
-        $this->orderBy = array();
+        $this->orderBy = [];
         return $this;
     }
     

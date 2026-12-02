@@ -44,7 +44,7 @@ abstract class Filter {
      * @return  array,\string
      */
     public function getJoinsArr($tableShort) {
-        return array();
+        return [];
     }
     
     /**
@@ -63,7 +63,7 @@ abstract class Filter {
      * @return  array,\string массив условий для WHERE запроса
      */
     public function getWhereArr($tableShort) {
-        return array();
+        return [];
     }
     
     /**

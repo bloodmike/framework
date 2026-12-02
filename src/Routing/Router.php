@@ -53,11 +53,11 @@ class Router {
      * @param Container $Container
      */
     public function __construct(array $domains, Container $Container) {
-        $this->Routes = array();
-        $this->GrouppedRoutes = array();
+        $this->Routes = [];
+        $this->GrouppedRoutes = [];
         $this->https = false;
         $this->domains = $domains;
-        $this->plainDomains = array();
+        $this->plainDomains = [];
         foreach ($this->domains as $domainName => $domain) {
             if (substr($domain, 0, 2) != '*.') {
                 $this->plainDomains[$domainName] = $domain;
@@ -87,8 +87,8 @@ class Router {
      * @return $this
      */
     public function setRoutes(array $routesConfig) {
-        $this->Routes = array();
-        $this->GrouppedRoutes = array();
+        $this->Routes = [];
+        $this->GrouppedRoutes = [];
 
         foreach ($routesConfig as $routeName => $routeData) {
             if (!is_array($routeData)) {
@@ -102,7 +102,7 @@ class Router {
             $domainName = $Route->getDomainName();
 
             if (!array_key_exists($domainName, $this->GrouppedRoutes)) {
-                $this->GrouppedRoutes[$domainName] = array();
+                $this->GrouppedRoutes[$domainName] = [];
             }
 
             $this->Routes[$routeName] = $Route;
@@ -172,7 +172,7 @@ class Router {
      * 
      * @throws InvalidArgumentException
      */
-    public function generate($routeName, array $parameters = array(), $withDomain = false, $subDomain = '') {
+    public function generate($routeName, array $parameters = [], $withDomain = false, $subDomain = '') {
         if (!array_key_exists($routeName, $this->Routes)) {
             throw new InvalidArgumentException('Не найдена ссылка [' . $routeName . ']');
         }

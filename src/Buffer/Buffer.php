@@ -14,7 +14,7 @@ class Buffer {
      * 
      * @var array,BufferElement
      */
-    private $map = array();
+    private $map = [];
     
     /**
      * 

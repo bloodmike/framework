@@ -27,37 +27,37 @@ abstract class HtmlResponse implements ResponseInterface, PreparableInterface {
     /**
      * @var array
      */
-    private $javascripts = array();
+    private $javascripts = [];
     
     /**
      * @var array
      */
-    private $htmlBefore = array();
+    private $htmlBefore = [];
     
     /**
      * @var array
      */
-    private $htmlAfter = array();
+    private $htmlAfter = [];
     
     /**
      * @var array
      */
-    private $links = array();
+    private $links = [];
     
     /**
      * @var array
      */
-    private $meta = array();
+    private $meta = [];
     
     /**
      * @var array
      */
-    private $metaProperty = array();
+    private $metaProperty = [];
         
     /**
      * @var string[]
      */
-    private $title = array();
+    private $title = [];
     
     /**
      * @var string
@@ -67,7 +67,7 @@ abstract class HtmlResponse implements ResponseInterface, PreparableInterface {
     /**
      * @var string[]
      */
-    private $bodyAttrs = array();
+    private $bodyAttrs = [];
     
     /**
      * @var string
@@ -77,17 +77,17 @@ abstract class HtmlResponse implements ResponseInterface, PreparableInterface {
     /**
      * @var string[]
      */
-    private $errors = array();
+    private $errors = [];
     
     /**
      * @var string[]
      */
-    private $messages = array();
+    private $messages = [];
 	
     /**
      * @var array
      */
-    private $customData = array();
+    private $customData = [];
     
     /**
      * @var bool
@@ -112,7 +112,7 @@ abstract class HtmlResponse implements ResponseInterface, PreparableInterface {
 	/**
 	 * @var StylesheetInterface[]
 	 */
-	private $stylesheets = array();
+	private $stylesheets = [];
 	
     /**
      * @var string путь, по которому располагаются файлы стилей проекта

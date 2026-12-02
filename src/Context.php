@@ -37,11 +37,11 @@ class Context {
             if (is_array($this->data[$field])) {
                 return $this->data[$field];
             } elseif ($scalarAsValue) {
-                return array($this->data[$field]);
+                return [$this->data[$field]];
             }
         }
         
-        return array();
+        return [];
     }
     
     /**
@@ -54,7 +54,7 @@ class Context {
      */
     public function getUnsignedIntUniqueArray($field, $scalarAsValue = false) {
         $arr = $this->getArray($field, $scalarAsValue);
-        $keys = array();
+        $keys = [];
         if (count($arr) > 0) {
             foreach ($arr as $id) {
                 $id = (int)$id;

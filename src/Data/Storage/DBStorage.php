@@ -90,19 +90,19 @@ class DBStorage {
 	 * @return DBStorable|null
 	 */
 	public function loadOneBy(array $properties) {
-		if (count($properties) > 0) {
-			$a = array();
-            foreach ($properties as $k => $v) {
-                $a[] = "`$k`='" . $this->db->real_escape_string($v) . "'";
-            }
+            if (count($properties) > 0) {
+                $a = [];
+                foreach ($properties as $k => $v) {
+                    $a[] = "`$k`='" . $this->db->real_escape_string($v) . "'";
+                }
             
-            $data = $this->db->fetchRow("SELECT * FROM `" . $this->getClassMetadata()->getTable() . "` WHERE " . implode(' AND ', $a) . " LIMIT 1");
-            if ($data !== null) {
-				$className = $this->className;
-                return new $className($data);
+                $data = $this->db->fetchRow("SELECT * FROM `" . $this->getClassMetadata()->getTable() . "` WHERE " . implode(' AND ', $a) . " LIMIT 1");
+                if ($data !== null) {
+                    $className = $this->className;
+                    return new $className($data);
+                }
             }
-		}
-		return null;
+            return null;
 	}
 	
     /**

@@ -20,12 +20,12 @@ class Route {
     /**
      * @var string[]
      */
-    private $parameters = array();
+    private $parameters = [];
 
     /**
      * @var string[]
      */
-    private $parametersRequirements = array();
+    private $parametersRequirements = [];
 
     /**
      * @var string 
@@ -119,7 +119,7 @@ class Route {
         $Route->domainName = $domainName;
         $Route->domain = $domains[$domainName];
         
-        $partsTo = array();
+        $partsTo = [];
         preg_match_all('/\[([\da-z_]+)\]/ui', $Route->uri, $partsTo);
         foreach ($partsTo[1] as $part) {
             $Route->parameters[] = $part;
@@ -167,10 +167,10 @@ class Route {
         }
 
         $RouteResult = null;
-        $resultTo = array();
+        $resultTo = [];
         if ($this->matchUri($path, $resultTo)) {
             // если переданный путь совпадает с шаблоном
-            $parameters = array();
+            $parameters = [];
             $index = 0;
             foreach ($this->parameters as $parameter) {
                 $parameters[ $parameter ] = $resultTo[$index + 1];
