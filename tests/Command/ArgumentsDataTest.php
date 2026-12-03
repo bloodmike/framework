@@ -12,7 +12,7 @@ use PHPUnit_Framework_TestCase;
  * 
  * @author mkoshkin
  */
-class ArgumentsDataTest extends PHPUnit_Framework_TestCase {
+class ArgumentsDataTest extends \PHPUnit\Framework\TestCase {
     
     /**
      * Проверяет выставление / добавление значений

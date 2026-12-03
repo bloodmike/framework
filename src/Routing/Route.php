@@ -15,22 +15,22 @@ class Route {
     /**
      * @var string 
      */
-    private $name = '';
+    private string $name = '';
     
     /**
      * @var string[]
      */
-    private $parameters = [];
+    private array $parameters = [];
 
     /**
      * @var string[]
      */
-    private $parametersRequirements = [];
+    private array $parametersRequirements = [];
 
     /**
      * @var string 
      */
-    private $uri = '';
+    private string $uri = '';
     
     /**
      * @var string|null 
@@ -40,24 +40,24 @@ class Route {
     /**
      * @var string
      */
-    private $className = '';
+    private string $className = '';
     
     /**
      * @var string
      */
-    private $classMethodName = 'work';
+    private string $classMethodName = 'work';
     
     /**
      * @deprecated лучше переходить на использование domainName
      *
      * @var string
      */
-    private $domain = '';
+    private string $domain = '';
 
     /**
      * @var string
      */
-    private $domainName = '';
+    private string $domainName = '';
     
     /**
      * @param array $parameters
@@ -68,7 +68,7 @@ class Route {
      * 
      * @throws InvalidArgumentException
      */
-    public function build(array $parameters, $domain = '', $https = false) {
+    public function build(array $parameters, string $domain = '', bool $https = false): string {
         $url = $this->uri;
         
         foreach ($this->parameters as $parameterName) {
@@ -96,7 +96,7 @@ class Route {
      * 
      * @return Route
      */
-    public static function createFromArray($name, array $parameters, array $domains) {
+    public static function createFromArray(string $name, array $parameters, array $domains): Route {
         $Route = new self();
         $Route->name = $name;
         if (array_key_exists('uri', $parameters)) {
@@ -140,7 +140,7 @@ class Route {
     /**
      * @return string
      */
-    public function getDomainName() {
+    public function getDomainName(): string {
         return $this->domainName;
     }
     
@@ -161,7 +161,7 @@ class Route {
      * 
      * @return RouteResult|null
      */
-    public function match($path, $method, $subDomain, $https = false) {
+    public function match(string $path, string $method, string $subDomain, bool $https = false): ?RouteResult {
         if ($this->method !== null && $method != $this->method) {
             return null;
         }
@@ -186,7 +186,7 @@ class Route {
     /**
      * @return string регулярное выражение для проверки ссылки на соответствие маршруту
      */
-    public function buildRegexp() {
+    public function buildRegexp(): string {
         if (!$this->uri) {
             return '/.*/ui';
         }
@@ -216,7 +216,7 @@ class Route {
      *
      * @return bool
      */
-    private function matchUri($path, array &$resultTo) {
+    private function matchUri(string $path, array &$resultTo): bool {
         if (count($this->parameters) == 0) {
             return !$this->uri || $path == $this->uri;
         }

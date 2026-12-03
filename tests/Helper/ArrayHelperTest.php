@@ -3,7 +3,7 @@
 namespace Helper;
 
 use Framework\Helper\ArrayHelper;
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 
 /**
  * Тесты хэлпера работы с массивами
@@ -12,11 +12,11 @@ use PHPUnit_Framework_TestCase;
  *
  * @covers \Framework\Helper\ArrayHelper
  */
-class ArrayHelperTest extends PHPUnit_Framework_TestCase {
+class ArrayHelperTest extends TestCase {
     /**
      * @covers \Framework\Helper\ArrayHelper::increment
      *
-     * @dataProvider dpIncrement
+     * @dataProvider dp_increment
      *
      * @param string $case
      * @param array $original
@@ -25,7 +25,7 @@ class ArrayHelperTest extends PHPUnit_Framework_TestCase {
      * @param int|float $expectedResult
      * @param array $expectedArray
      */
-    public function testIncrement($case, $original, $field, $value, $expectedResult, $expectedArray) {
+    public function test_increment($case, $original, $field, $value, $expectedResult, $expectedArray) {
         $this->assertEquals($expectedResult, ArrayHelper::increment($original, $field, $value), $case . ' (результат)');
         $this->assertEquals($expectedArray, $original, $case . ' (измененный массив)');
     }
@@ -33,7 +33,7 @@ class ArrayHelperTest extends PHPUnit_Framework_TestCase {
     /**
      * @return array источник данных для теста testIncrement
      */
-    public function dpIncrement() {
+    public static function dp_increment() {
         return [
             [
                 'Простой случай без поля',

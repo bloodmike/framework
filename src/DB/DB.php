@@ -32,24 +32,24 @@ class DB extends mysqli {
     /**
      * @var DataSourceLogger
      */
-    private $dataSourceLogger;
+    private DataSourceLogger $dataSourceLogger;
     
-	/**
-	 * @var boolean Логгировать ли запросы и результаты их выполнения
-	 */
-	public $logging = true;
+    /**
+     * @var bool Логгировать ли запросы и результаты их выполнения
+     */
+    public bool $logging = true;
     
     /**
      * @var string Последний запрос
      */
-    public $lastQuery = '';
+    public string $lastQuery = '';
     
     /**
 	 * @deprecated
 	 * 
-     * @var boolean Выбрасывать исключение в случае ошибки выполнения запроса
+     * @var bool Выбрасывать исключение в случае ошибки выполнения запроса
      */
-    public $throwOnError = true;
+    public bool $throwOnError = true;
 
     /**
      * @param array $config
@@ -60,7 +60,7 @@ class DB extends mysqli {
         $this->set_charset('utf8');
         $this->dataSourceLogger = $dataSourceLogger;
     }
-    
+
     /**
      * Экранировать каждое поле массива указанным образом
      * 
@@ -70,11 +70,11 @@ class DB extends mysqli {
      * 
      * @return array итоговый массив с экранированными значениями
      */
-    public function arr2sql(array $sql, $commentMode = self::ARR_QUOTE_ESCAPE, $quoteNames = false) {
+    public function arr2sql(array $sql, int $commentMode = self::ARR_QUOTE_ESCAPE, bool $quoteNames = false): array {
         
         if ($commentMode !=self::ARR_ESCAPE && $commentMode != self::ARR_QUOTE_ESCAPE) {
             $commentMode = self::ARR_QUOTE_ESCAPE;
-		}
+        }
         
         $sqlResult = [];
         
@@ -85,7 +85,7 @@ class DB extends mysqli {
             }
             if ($commentMode == self::ARR_QUOTE_ESCAPE) {
                 $val = "'" . $val . "'";
-			}
+            }
             
             $sqlResult[$k] = $val;
         }
@@ -98,10 +98,11 @@ class DB extends mysqli {
      * @param string $table имя таблицы (в формате table или schema.table)
      * @param string $where условия выборки, подставляемые в WHERE
      * @param int $limit количество удаляемых строк (если не указано - LIMIT не прописывается)
+     *
      * @return boolean <b>TRUE</b> в случае успешного выполнения запроса, <b>FALSE</b> в случае ошибки
      */
-    public function delete($table, $where = '', $limit = 0) {
-        return $this->query("DELETE FROM " . $this->escapeTablename($table) . ($where != '' ? ' WHERE ' . $where : "") . ($limit > 0 ? ' LIMIT ' . $limit : ''));
+    public function delete(string $table, string $where = '', int $limit = 0): bool {
+        return (bool)$this->query("DELETE FROM " . $this->escapeTablename($table) . ($where != '' ? ' WHERE ' . $where : "") . ($limit > 0 ? ' LIMIT ' . $limit : ''));
     }
     
     /**
@@ -109,7 +110,7 @@ class DB extends mysqli {
      * @param string $string
      * @return string экранированная строка
      */
-    public function escapeLikeString($string) {
+    public function escapeLikeString(string $string): string {
         return $this->real_escape_string(str_replace(array('?', '%'), array('\?', '\%'), $string));
     }
     
@@ -118,7 +119,7 @@ class DB extends mysqli {
      * @param string $tablename имя таблицы / базы и таблицы
      * @return string экранированное имя
      */
-    public function escapeTablename($tablename) {
+    public function escapeTablename(string $tablename): string {
         return "`" . str_replace(".", "`.`", $tablename) . "`";
     }
     
@@ -130,7 +131,7 @@ class DB extends mysqli {
      *
      * @return  array   список / ассоциативный массив с данными запроса 
      */
-    public function fetchAll($query, $keyColumn = '', $removeKeyColumn = false) {
+    public function fetchAll(string $query, string $keyColumn = '', bool $removeKeyColumn = false): array {
         $r = $this->select($query);
         $result = [];
 
@@ -157,12 +158,12 @@ class DB extends mysqli {
      * @param   string          $query
      * @return  mixed значение в случае успеха, <b>null</b> если запрос не вернул результатов или содержит ошибку
      */
-    public function fetchOne($query) {
+    public function fetchOne(string $query) {
         $r = $this->select($query);
         if ($r->num_rows > 0) {
-			$x = $r->fetch_array(MYSQLI_NUM);
+            $x = $r->fetch_array(MYSQLI_NUM);
             return $x[0];
-		}
+        }
         return null;
     }
     
@@ -173,22 +174,22 @@ class DB extends mysqli {
      *                  ключами будут значения из первого столбца полученной таблицы, 
      *                  значениями - из второго столбца.
      */
-    public function fetchPairs($query) {
+    public function fetchPairs(string $query): array {
         $result = $this->select($query);
-        $a = null;
-        
-        if ($result !== false) {
-            $a = [];
-            for ($i = 0; $i < $result->num_rows; $i++) {
-                $row = $result->fetch_array(MYSQLI_NUM);
-                if (count($row) > 1) {
-                    $a[$row[0]] = $row[1];
-                } else {
-                    $a[$row[0]] = $row[0];
-                }
-            }
+        if ($result === false) {
+            return null;
         }
         
+        $a = [];
+        for ($i = 0; $i < $result->num_rows; $i++) {
+            $row = $result->fetch_array(MYSQLI_NUM);
+            if (count($row) > 1) {
+                $a[$row[0]] = $row[1];
+            } else {
+                $a[$row[0]] = $row[0];
+            }
+        }
+
         return $a;
     }
     
@@ -197,7 +198,7 @@ class DB extends mysqli {
      * @param   string          $query запрос
      * @return  array   ассоциативный массив с данными из первой строки таблицы или <b>NULL</b> при отсутствии данных или ошибке запроса
      */
-    public function fetchRow($query) {
+    public function fetchRow(string $query): array {
         $r = $this->select($query);
         if ($r->num_rows > 0) {
             return $r->fetch_assoc();
@@ -211,7 +212,7 @@ class DB extends mysqli {
      * @param string $query запрос
      * @return array список значений, взятых из первого столбца итоговой таблицы
      */
-    public function fetchSingle($query) {
+    public function fetchSingle(string $query): array {
         $r = $this->select($query);
         $a = [];
 
@@ -226,9 +227,9 @@ class DB extends mysqli {
     /**
      * Выполнить удаление объекта из базы
      * @param   DBStorable $obj объект
-     * @return  boolean см. DB::query
+     * @return  bool см. DB::query
      */
-    public function objDelete(DBStorable $obj) {
+    public function objDelete(DBStorable $obj): bool {
         return $this->delete($obj->getTable(), $this->getKeyWhere($obj), 1);
     }
     
@@ -236,9 +237,10 @@ class DB extends mysqli {
      * Выполнить добавление объекта в базу
      * @param   DBStorable $obj объект
      * @param   int         $mode режим добавления (см. DB::MODE_...)
-     * @return  boolean см. DB::query
+     * @param   bool        $delayed
+     * @return  bool см. DB::query
      */
-    public function objInsert(DBStorable $obj, $mode = self::MODE_INSERT, $delayed = false) {
+    public function objInsert(DBStorable $obj, int $mode = self::MODE_INSERT, bool $delayed = false): bool {
         $vars = $obj->getVars();
         $set = [];
         
@@ -255,9 +257,9 @@ class DB extends mysqli {
     /**
      * Выполнить добавление объекта в базу запросом типа INSERT ... ON DUPLICATE KEY UPDATE ...
      * @param DBStorable $obj объект
-     * @return boolean см. DB::query
+     * @return bool см. DB::query
      */
-    public function objInsertUpdate(DBStorable $obj) {
+    public function objInsertUpdate(DBStorable $obj): bool {
         
         $vars = $obj->getVars();
         $keys = $obj->getKeyVars();
@@ -272,7 +274,7 @@ class DB extends mysqli {
         }
         $query = "INSERT INTO " . $this->escapeTablename($obj->getTable()) . "(" . implode(',', array_keys($values)) . ") VALUES(" . implode(',', $values) . ") ON DUPLICATE KEY UPDATE " . implode(', ', $updValues);
         
-        return $this->query($query);
+        return (bool)$this->query($query);
     }
     
     /**
@@ -281,13 +283,13 @@ class DB extends mysqli {
      * @param   DBStorable      $obj   объект
      * @param   string[]|string $fields имена обновляемых полей
      *
-     * @return  boolean см. DB::update
+     * @return  bool см. DB::update
      */
-    public function objUpdate(DBStorable $obj, $fields) {
+    public function objUpdate(DBStorable $obj, array|string $fields): bool {
         $set = [];
 
         if (!is_array($fields)) {
-            $fields = array($fields);
+            $fields = [$fields];
         }
         foreach ($fields as $var) {
             $set['`' . $var . '`'] = $obj->serializeVar($var, $this);
@@ -301,10 +303,10 @@ class DB extends mysqli {
 	 * 
 	 * @param DBStorable $obj объект
 	 * 
-	 * @return boolean см. DB::update
+	 * @return bool см. DB::update
 	 */
-	public function objUpdateAll(DBStorable $obj) {
-		return $this->objUpdate($obj, $obj->getVars());
+	public function objUpdateAll(DBStorable $obj): bool {
+            return $this->objUpdate($obj, $obj->getVars());
 	}
 	
     /**
@@ -312,12 +314,12 @@ class DB extends mysqli {
      * @param   string      $table имя таблицы
      * @param   array       $set массив добавляемых данных: в полях - имена столбцов, значения - в значениях
      * @param   int         $mode режим вставки (см. DB::MODE_...)
-     * @param   boolean     $delayed <b>TRUE</b> если для INSERT-запросов нужно указать свойство DELAYED
+     * @param   bool        $delayed <b>TRUE</b> если для INSERT-запросов нужно указать свойство DELAYED
      * @return  boolean     см. DB::query , <b>FALSE</b> если передан пустой массив $set
      */
-    public function insert($table, array $set, $mode = self::MODE_INSERT, $delayed = false) {
+    public function insert(string $table, array $set, int $mode = self::MODE_INSERT, bool $delayed = false): bool {
         if (count($set) > 0) {
-            return $this->query($this->getInsertFunction($mode, $delayed) . $this->escapeTablename($table) . " (" . implode(', ', array_keys($set)) . ") VALUES(" . implode(', ', $set) . ")");
+            return (bool)$this->query($this->getInsertFunction($mode, $delayed) . $this->escapeTablename($table) . " (" . implode(', ', array_keys($set)) . ") VALUES(" . implode(', ', $set) . ")");
         }
         
         return false;
@@ -331,7 +333,7 @@ class DB extends mysqli {
      *
      * @return bool
      */
-    public function safeInsert($table, array $set, $mode = self::MODE_INSERT, $delayed = false) {
+    public function safeInsert(string $table, array $set, int $mode = self::MODE_INSERT, bool $delayed = false): bool {
         return $this->insert($table, $this->arr2sql($set, self::ARR_QUOTE_ESCAPE, true), $mode, $delayed);
     }
 
@@ -340,7 +342,7 @@ class DB extends mysqli {
      *
      * @return string[]
      */
-    public function getInsertNames(DBStorable $DBStorable) {
+    public function getInsertNames(DBStorable $DBStorable): array {
         $insertNames = [];
         foreach ($DBStorable->getVars() as $var) {
             $insertNames[] = "`" . $var . "`";
@@ -443,7 +445,7 @@ class DB extends mysqli {
      * @param   string          $query
      * @return  mysqli_result
      */
-    public function select($query) {
+    public function select(string $query): mysqli_result {
         return $this->query($query);
     }
     
@@ -453,16 +455,16 @@ class DB extends mysqli {
      * @param array         $set массив обновляемых полейв формате: "поле" => "SQL-функция нового значения"
      * @param string        $where условие выборки обновляемых строк (пустая строка для обновления всех строк)
      * @param int           $limit количество обновляемых строк (все строки если не указано)
-     * @return boolean
+     * @return bool
      */
-    public function update($table, array $set, $where = '', $limit = 0) {
+    public function update(string $table, array $set, string $where = '', int $limit = 0): bool {
         if (count($set) > 0) {
             $setA = [];
             foreach ($set as $k => $v) {
                 $setA[] = $k . " = " . $v;
             }
 
-            return $this->query("UPDATE " . $this->escapeTablename($table) . " SET " . implode(',', $setA) . ($where != "" ? ' WHERE ' . $where : "") . ($limit > 0 ? " LIMIT " . $limit : ""));
+            return (bool)$this->query("UPDATE " . $this->escapeTablename($table) . " SET " . implode(',', $setA) . ($where != "" ? ' WHERE ' . $where : "") . ($limit > 0 ? " LIMIT " . $limit : ""));
         }
         
         return true;
@@ -470,7 +472,7 @@ class DB extends mysqli {
 
     /**
      * @param string $string
-     * @param bool|false $forLike
+     * @param bool $forLike
      *
      * @return string
      */
@@ -487,7 +489,7 @@ class DB extends mysqli {
      *
      * @return string то же самое, что real_escape_string
      */
-    public function esc($string, $forLike = false) {
+    public function esc(string $string, bool $forLike = false) {
         return $this->real_escape_string($string, $forLike);
     }
 }

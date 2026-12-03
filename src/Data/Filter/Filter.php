@@ -17,24 +17,24 @@ abstract class Filter {
      * Префикс к кратким названиям таблиц в JOIN'ах
      * @var string
      */
-    public $tablePrefix = "";
+    public string $tablePrefix = "";
     
     /**
      * @var DB
      */
-    protected $db;
+    protected DB $db;
     
     /**
      * @param DB $db
      */
     public function __construct(DB $db) {
-		$this->db = $db;
+        $this->db = $db;
     }
     
     /**
      * @return DB коннектор к базе, используемый фильтром
      */
-    public function getDB() {
+    public function getDB(): DB {
         return $this->db;
     }
     
@@ -43,7 +43,7 @@ abstract class Filter {
      * @param   string          $tableShort краткое название главной таблицы
      * @return  array,\string
      */
-    public function getJoinsArr($tableShort) {
+    public function getJoinsArr(string $tableShort): array {
         return [];
     }
     
@@ -52,7 +52,7 @@ abstract class Filter {
      * @param string $tableShort краткое название главной таблицы
      * @return string строка с JOIN'ами
      */
-    public final function getJoins($tableShort) {
+    public final function getJoins(string $tableShort): string {
         $j = $this->getJoinsArr($tableShort);
         return (count($j) > 0) ? " " . implode(' ', $j) : '';
     }
@@ -62,7 +62,7 @@ abstract class Filter {
      * @param   string          $tableShort краткое название главной таблицы
      * @return  array,\string массив условий для WHERE запроса
      */
-    public function getWhereArr($tableShort) {
+    public function getWhereArr(string $tableShort): array {
         return [];
     }
     
@@ -71,7 +71,7 @@ abstract class Filter {
      * @param   string $tableShort краткое название главной таблицы
      * @return  string строка с WHERE-частью запроса
      */
-    public final function getWhere($tableShort) {
+    public final function getWhere(string $tableShort): string {
         $w = $this->getWhereArr($tableShort);
         return (count($w) > 0) ? " WHERE " . implode(' AND ', $w) : "";
     }
@@ -81,7 +81,7 @@ abstract class Filter {
      * @param string $tableSmall
      * @return string
      */
-    public final function getTableSmall($tableSmall) {
+    public final function getTableSmall(string $tableSmall): string {
         return $this->tablePrefix . $tableSmall;
     }
 }

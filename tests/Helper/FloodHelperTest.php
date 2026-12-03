@@ -3,8 +3,8 @@
 namespace Helper;
 
 use Framework\Helper\FloodHelper;
-use PHPUnit_Framework_MockObject_MockObject;
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\MockObject;
+use PHPUnit\Framework\TestCase;
 use Framework\Memcache\MemcacheObj;
 
 /**
@@ -13,11 +13,13 @@ use Framework\Memcache\MemcacheObj;
  * @author mkoshkin
  *
  * @covers \Framework\Helper\FloodHelper
+ * 
+ * @group memcache
  */
-class FloodHelperTest extends PHPUnit_Framework_TestCase {
+class FloodHelperTest extends TestCase {
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject
+     * @return MockObject
      */
     private function createMemcacheObjMock() {
         return $this->getMockBuilder(MemcacheObj::class)->disableOriginalConstructor()->getMock();
@@ -26,7 +28,7 @@ class FloodHelperTest extends PHPUnit_Framework_TestCase {
     /**
      * @covers \Framework\Helper\FloodHelper::checkFlood
      */
-    public function testCheckFloodOk() {
+    public function test_checkFlood_ok() {
 
         $MemcacheObjMock = $this->createMemcacheObjMock();
         $MemcacheObjMock
@@ -54,7 +56,7 @@ class FloodHelperTest extends PHPUnit_Framework_TestCase {
     /**
      * @covers \Framework\Helper\FloodHelper::checkFlood
      */
-    public function testCheckFloodFail() {
+    public function test_checkFlood_fail() {
 
         $MemcacheObjMock = $this->createMemcacheObjMock();
         $MemcacheObjMock

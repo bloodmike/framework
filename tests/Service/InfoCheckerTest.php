@@ -8,20 +8,21 @@ use Framework\TestCases\Mocks\Container\TestServiceA;
 /**
  * @author Mikhail P. Koshkin <bloodmike.ru@gmail.com>
  */
-class InfoCheckerTest extends \PHPUnit_Framework_TestCase {
+class InfoCheckerTest extends \PHPUnit\Framework\TestCase {
 
     /**
      * Тестирует случай корректного вызова
      *
      * @covers \Framework\Service\InfoChecker::setService
      *
-     * @dataProvider dpSetServiceOk
+     * @dataProvider dp_setService_ok
      *
      * @param string $case
      * @param string $serviceName
      * @param array $serviceInfo
      */
-    public function testSetServiceOk($case, $serviceName, $serviceInfo) {
+    public function test_setService_ok($case, $serviceName, $serviceInfo) {
+        $this->expectNotToPerformAssertions();
         $InfoChecker = new InfoChecker();
         try {
             $InfoChecker->setService($serviceName, $serviceInfo);
@@ -34,10 +35,9 @@ class InfoCheckerTest extends \PHPUnit_Framework_TestCase {
      * Тестирует случай вызова, приводящего к ReflectionException
      *
      * @covers \Framework\Service\InfoChecker::setService
-     *
-     * @expectedException \ReflectionException
      */
-    public function testSetServiceReflectionException() {
+    public function test_setService_reflectionException() {
+        $this->expectException(\ReflectionException::class);
         $InfoChecker = new InfoChecker();
         $InfoChecker->setService('serviceA', [
             'class' => TestServiceA::class,
@@ -49,7 +49,7 @@ class InfoCheckerTest extends \PHPUnit_Framework_TestCase {
     /**
      * @return array данные для теста testSetServiceOk
      */
-    public function dpSetServiceOk() {
+    public static function dp_setService_ok() {
         return [
             [
                 'Простой вызов с массивом параметров',

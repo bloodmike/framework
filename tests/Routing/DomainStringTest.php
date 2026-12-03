@@ -12,7 +12,7 @@ use PHPUnit_Framework_TestCase;
  * 
  * @author mkoshkin
  */
-class DomainStringTest extends PHPUnit_Framework_TestCase {
+class DomainStringTest extends \PHPUnit\Framework\TestCase {
     
     
     /**

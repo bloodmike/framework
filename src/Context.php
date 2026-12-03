@@ -3,7 +3,7 @@
 namespace Framework;
 
 /**
- * Контекст запроса<br/>
+ * Контекст запроса.
  * Класс-обёртка для удобного обращения к параметрам запроса.
  *
  * @author mike
@@ -14,7 +14,7 @@ class Context {
      * Контейнер параметров запроса
      * @var array ссылка на массив параметров запроса
      */
-    private $data = null;
+    private array $data;
     
     /**
      * Сформировать объект контекста со ссылкой на массив параметров запроса.
@@ -32,7 +32,7 @@ class Context {
      *
      * @return array возвращает массив параметров или пустой массив в случае, когда указанного поля нет в списке или в поле содержится не массив
      */
-    public function getArray($field, $scalarAsValue = false) {
+    public function getArray(string $field, bool $scalarAsValue = false): array {
         if (array_key_exists($field, $this->data)) {
             if (is_array($this->data[$field])) {
                 return $this->data[$field];
@@ -50,9 +50,9 @@ class Context {
      * @param string $field имя поля
      * @param bool $scalarAsValue использовать ли одиночное значение в качестве единственного элемента массива
      *
-     * @return array возвращает массив уникальных положительных чисел из параметров запроса или пустой массив, если поле отсутствует или в нём содержится не массив
+     * @return int[] возвращает массив уникальных положительных чисел из параметров запроса или пустой массив, если поле отсутствует или в нём содержится не массив
      */
-    public function getUnsignedIntUniqueArray($field, $scalarAsValue = false) {
+    public function getUnsignedIntUniqueArray(string $field, bool $scalarAsValue = false): array {
         $arr = $this->getArray($field, $scalarAsValue);
         $keys = [];
         if (count($arr) > 0) {
@@ -70,9 +70,9 @@ class Context {
     /**
      * 
      * @param string $field
-     * @return boolean
+     * @return bool
      */
-    public function getBoolean($field) {
+    public function getBoolean(string $field): bool {
         if (array_key_exists($field, $this->data)) {
             return (bool)$this->data[$field];
         }
@@ -87,7 +87,7 @@ class Context {
      * 
      * @return  float дробное число из параметров или 0 если поля нет в списке параметров
      */
-    public function getFloat($field) {
+    public function getFloat(string $field): float {
         if (array_key_exists($field, $this->data)) {
             return (float)$this->data[$field];
         }
@@ -105,7 +105,7 @@ class Context {
      *
      * @return  int целое число из параметров или 0 если поля нет в списке параметров
      */
-    public function getInt($field, $min = null, $max = null) {
+    public function getInt(string $field, $min = null, $max = null): int {
         if (array_key_exists($field, $this->data)) {
             $v = (int)$this->data[$field];
         } else {
@@ -119,7 +119,7 @@ class Context {
         if ($max !== null) {
             $v = min($max, $v);
         }
-        return $v;
+        return (int)$v;
     }
     
     /**
@@ -127,7 +127,7 @@ class Context {
      * @param   string $field
      * @return  string
      */
-    public function getString($field) {
+    public function getString(string $field): string {
         if (array_key_exists($field, $this->data)) {
             return (string)$this->data[$field];
         }
@@ -142,14 +142,13 @@ class Context {
      * @return string строковое значение параметра, если оно соответствует переданному регулярному выражению,
      *                  или пустую строку - если не соответствует
      */
-    public function getMatchingString($field, $pattern) {
+    public function getMatchingString(string $field, string $pattern): string {
         if (array_key_exists($field, $this->data)) {
             $string = (string)$this->data[$field];
-            if ($pattern) {
-                if (preg_match($pattern, $string)) {
-                    return $string;
-                }
-            } else {
+            if ($pattern === '') {
+                return $string;
+            }
+            if (preg_match($pattern, $string)) {
                 return $string;
             }
         }
@@ -163,16 +162,16 @@ class Context {
      * 
      * @return string
      */
-    public function getTrimmedString($field, $characterMask = " \t\n\r\0\x0B") {
+    public function getTrimmedString(string $field, string $characterMask = " \t\n\r\0\x0B"): string {
         return trim($this->getString($field), $characterMask);
     }
     
     /**
      * Проверить, что среди параметров присутствует указанное поле.
      * @param string $field имя поля
-     * @return boolean <b>TRUE</b> если поле есть среди параметров, <b>FALSE</b> в противном случае
+     * @return bool TRUE если поле есть среди параметров, FALSE в противном случае
      */
-    public function hasField($field) {
+    public function hasField(string $field): bool {
         return array_key_exists($field, $this->data);
     }
     
@@ -182,14 +181,14 @@ class Context {
      * @return  boolean
      * @deprecated since version 1 дублирующий метод
      */
-    public function exists($field) {
+    public function exists(string $field): bool {
         return array_key_exists($field, $this->data);
     }
 
     /**
      * @return bool
      */
-    public function isEmpty() {
+    public function isEmpty(): bool {
         return !count($this->data);
     }
 }

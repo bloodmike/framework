@@ -14,7 +14,7 @@ class Buffer {
      * 
      * @var array,BufferElement
      */
-    private $map = [];
+    private array $map = [];
     
     /**
      * 
@@ -27,9 +27,9 @@ class Buffer {
     /**
      * 
      * @param   string  $hashKey
-     * @return  boolean
+     * @return  bool
      */
-    public function contains($hashKey) {
+    public function contains(string $hashKey): bool {
         return array_key_exists((string)$hashKey, $this->map);
     }
     
@@ -37,7 +37,7 @@ class Buffer {
      * 
      * @param string $hashKey
      */
-    public function drop($hashKey) {
+    public function drop(string $hashKey) {
         if ($this->contains($hashKey)) {
             unset($this->map[(string)$hashKey]);
         }
@@ -48,7 +48,7 @@ class Buffer {
      * @param   string  $hashKey
      * @return  null|BufferElementInterface
      */
-    public function getByHash($hashKey) {
+    public function getByHash(string $hashKey): ?BufferElementInterface {
         if ($this->contains($hashKey)) {
             return $this->map[$hashKey];
         }
@@ -60,7 +60,7 @@ class Buffer {
      * 
      * @param string $hashKey
      */
-    public function setEmpty($hashKey) {
+    public function setEmpty(string $hashKey) {
         $this->map[(string)$hashKey] = null;
     }
 }

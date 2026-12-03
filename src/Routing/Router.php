@@ -36,17 +36,17 @@ class Router {
     /**
      * @var Container
      */
-    private $Container;
+    private Container $Container;
     
     /**
      * @var string
      */
-    private $projectRootPrefix;
+    private string $projectRootPrefix;
 
     /**
      * @var bool
      */
-    private $https;
+    private bool $https;
 
     /**
      * @param string[]  $domains
@@ -76,7 +76,7 @@ class Router {
      *
      * @return $this
      */
-    public function setHttps($https) {
+    public function setHttps(bool $https) {
         $this->https = $https;
         return $this;
     }
@@ -119,7 +119,7 @@ class Router {
      *
      * @throws RuntimeException если указанный домен не совпадает ни с одним доменом системы
      */
-    public function getDomainName($domain) {
+    public function getDomainName(string $domain): array {
         foreach ($this->domains as $domainName => $domainString) {
             if (substr($domainString, 0, 2) == '*.') {
                 $rootDomainString = substr($domainString, 2);
@@ -145,7 +145,7 @@ class Router {
      * 
      * @throws RuntimeException
      */
-    public function execute($url, $domain, $requestMethod) {
+    public function execute(string $url, string $domain, string $requestMethod): RouteResult {
         list($domainName, $subDomain) = $this->getDomainName($domain);
         $this->Container->set('current_domain_name', $domainName);
         $this->Container->set('current_subdomain', $subDomain);
@@ -172,7 +172,7 @@ class Router {
      * 
      * @throws InvalidArgumentException
      */
-    public function generate($routeName, array $parameters = [], $withDomain = false, $subDomain = '') {
+    public function generate(string $routeName, array $parameters = [], bool $withDomain = false, string $subDomain = ''): string {
         if (!array_key_exists($routeName, $this->Routes)) {
             throw new InvalidArgumentException('Не найдена ссылка [' . $routeName . ']');
         }
@@ -190,7 +190,7 @@ class Router {
      *
      * @throws \RuntimeException если текущий домен/поддомен не выбраны
      */
-    public function getFullCurrentDomain() {
+    public function getFullCurrentDomain(): string {
         return $this->getFullDomain(
             $this->Container->get('current_domain_name'),
             $this->Container->get('current_subdomain')
@@ -207,7 +207,7 @@ class Router {
      *
      * @throws \RuntimeException если домен с указанным именем не поддерживается
      */
-    public function getFullDomain($domainName, $subDomain = '') {
+    public function getFullDomain(string $domainName, string $subDomain = ''): string {
         if (!array_key_exists($domainName, $this->domains)) {
             throw new \RuntimeException('Домен [' . $domainName . '] не поддерживается');
         }

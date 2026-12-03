@@ -8,11 +8,11 @@ use Framework\Routing\RouteResult;
 /**
  * @author mkoshkin
  */
-class RouteTest extends \PHPUnit_Framework_TestCase {
+class RouteTest extends \PHPUnit\Framework\TestCase {
 
     /**
      *
-     * @dataProvider dpTestCreate
+     * @dataProvider dp_testCreate
      *
      * @covers \Framework\Routing\Route::match
      *
@@ -22,7 +22,7 @@ class RouteTest extends \PHPUnit_Framework_TestCase {
      * @param bool $expectedResult
      * @param array $expectedParameters
      */
-    public function testMatch(array $parameters, $method, $uri, $expectedResult, $expectedParameters = []) {
+    public function test_match(array $parameters, $method, $uri, $expectedResult, $expectedParameters = []) {
         $Route = Route::createFromArray('my_route', $parameters, array('default' => 'test.test'));
         $RouteResult = $Route->match($uri, $method, '');
         if (!$expectedResult) {
@@ -37,7 +37,7 @@ class RouteTest extends \PHPUnit_Framework_TestCase {
     /**
      * @return array данные для теста testMatch
      */
-    public function dpTestCreate() {
+    public static function dp_testCreate() {
         return [
             [
                 [

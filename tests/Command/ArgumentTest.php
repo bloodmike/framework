@@ -4,40 +4,36 @@ namespace Framework\TestCases\Command;
 
 use Framework\Command\Argument;
 use InvalidArgumentException;
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 
 /**
  * Тесты методов параметра команды
- * 
- * @covers \Framework\Command\Argument
  *
  * @author mkoshkin
  */
-class ArgumentTest extends PHPUnit_Framework_TestCase {
+#[CoversClass(Argument::class)]
+class ArgumentTest extends TestCase {
     
     /**
      * Тестирует попытку назначить некорректное имя параметру
      * 
      * @covers \Framework\Command\Argument::setName
      * 
-     * @dataProvider dpTestSetBadName
+     * @dataProvider dp_testSetName_bad
      * 
      * @param string $name имя параметра
      */
-    public function testSetNameBad($name) {
-        try {
-            $Argument = new Argument();
-            $Argument->setName($name);
-            $this->fail('Удалось назначить некорректное имя параметру');
-        } catch (InvalidArgumentException $InvalidArgumentException) {
-
-        }
+    public function test_setName_bad($name) {
+        $this->expectException(InvalidArgumentException::class);
+        $Argument = new Argument();
+        $Argument->setName($name);
+        $this->fail('Удалось назначить некорректное имя параметру');
     }
     
     /**
-     * @return array данные для теста testSetBadName
+     * @return array данные для теста test_setName_bad
      */
-    public function dpTestSetBadName() {
+    public static function dp_testSetName_bad() {
         return [
             [''],
             ['a'],
@@ -52,7 +48,7 @@ class ArgumentTest extends PHPUnit_Framework_TestCase {
      * @covers \Framework\Command\Argument::setName
      * @covers \Framework\Command\Argument::getName
      */
-    public function testSetNameOk() {
+    public function test_setName_ok() {
         $Argument = new Argument();
         $Argument->setName('ab');
         $Argument->setName('01');
@@ -65,24 +61,21 @@ class ArgumentTest extends PHPUnit_Framework_TestCase {
      * 
      * @covers \Framework\Command\Argument::setShortName
      * 
-     * @dataProvider dpSetShortNameBad
+     * @dataProvider dp_setShortName_bad
      * 
      * @param string $shortName некорректное короткое имя параметра
      */
-    public function testSetShortNameBad($shortName) {
-        try {
-            $Argument = new Argument();
-            $Argument->setShortName($shortName);
-            $this->fail('Удалось назначить некорректное короткое имя параметру');
-        } catch (InvalidArgumentException $InvalidArgumentException) {
-
-        }
+    public function test_setShortName_bad($shortName) {
+        $this->expectException(InvalidArgumentException::class);
+        $Argument = new Argument();
+        $Argument->setShortName($shortName);
+        $this->fail('Удалось назначить некорректное короткое имя параметру');
     }
     
     /**
      * @return array данные для теста testSetShortNameBad
      */
-    public function dpSetShortNameBad() {
+    public static function dp_setShortName_bad() {
         return [
             [''],
             ['*'],
@@ -98,7 +91,7 @@ class ArgumentTest extends PHPUnit_Framework_TestCase {
      * @covers \Framework\Command\Argument::setShortName
      * @covers \Framework\Command\Argument::getShortName
      */
-    public function testSetShortNameOk() {
+    public function test_setShortName_ok() {
         $Argument = new Argument();
         $Argument->setShortName('0');
         $Argument->setShortName('A');
@@ -113,7 +106,7 @@ class ArgumentTest extends PHPUnit_Framework_TestCase {
      * @covers \Framework\Command\Argument::setDescription
      * @covers \Framework\Command\Argument::getDescription
      */
-    public function testSetDescription() {
+    public function test_setDescription() {
         $Argument = new Argument('Description');
         $this->assertEquals('Description', $Argument->getDescription());
         
@@ -126,19 +119,19 @@ class ArgumentTest extends PHPUnit_Framework_TestCase {
      * 
      * @covers \Framework\Command\Argument::parseData
      * 
-     * @dataProvider dpParseData
+     * @dataProvider dp_parseData
      * 
      * @param array $args - данные $argv
      * @param array $expected - ожидаемый результат вызова
      */
-    public function testParseData(array $args, array $expected) {
+    public function test_parseData(array $args, array $expected) {
         $this->assertEquals($expected, Argument::parseData($args)->getAll());
     }
     
     /**
      * @return array источник данных для теста testParseData
      */
-    public function dpParseData() {
+    public static function dp_parseData() {
         return [
             [
                 ["index.php"],
@@ -167,7 +160,7 @@ class ArgumentTest extends PHPUnit_Framework_TestCase {
      * 
      * @covers \Framework\Command\Argument::getBestName
      */
-    public function testGetBestName() {
+    public function test_getBestName() {
         $Argument = new Argument();
         $this->assertEquals("", $Argument->getBestName());
         $this->assertEquals("s", $Argument->setShortName("s")->getBestName());

@@ -1,12 +1,6 @@
-<phpunit
-        bootstrap               = "./bootstrap.php"
-        colors                  = "true"
-        verbose                 = "true"
-        debug                   = "true"
-        report-useless-tests    = "true"
-        >
+<phpunit bootstrap="./bootstrap.php" colors="true">
     <testsuites>
-        <testsuite name="all">
+        <testsuite name="default">
             <directory>tests/</directory>
         </testsuite>
     </testsuites>
@@ -21,4 +15,9 @@
             </exclude>
         </whitelist>
     </filter-->
+    <groups>
+        <exclude>
+            <group>memcache</group>
+        </exclude>
+    </groups>
 </phpunit>

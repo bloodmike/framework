@@ -16,7 +16,7 @@ class DBLoader {
     /**
      * @var DB
      */
-    private $db;
+    private DB $db;
     
     /**
      * @param DB $db
@@ -33,7 +33,7 @@ class DBLoader {
      * 
      * @return boolean
      */
-    public function loadById(DBObjectId $obj, $id) {
+    public function loadById(DBObjectId $obj, int $id): bool {
         if ($this->db !== null && $id > 0) {
             $row = $this->db->fetchRow("SELECT * FROM `" . $obj->getTable() . "` WHERE id=" . $id . " LIMIT 1");
             if ($row !== null) {
@@ -45,14 +45,14 @@ class DBLoader {
     }
     
     /**
-	 * @deprecated since version 0.2
-	 * 
+     * @deprecated since version 0.2
+     * 
      * @param DBObjectId $object
      * @param int $id
      * 
      * @return DBObjectId
      */
-    public function loadAndReturn(DBObjectId $object, $id) {
+    public function loadAndReturn(DBObjectId $object, int $id) {
         if ($this->db !== null && $id > 0) {
             $row = $this->db->fetchRow("SELECT * FROM `" . $object->getTable() . "` WHERE id=" . $id . " LIMIT 1");
             if ($row !== null) {
@@ -64,7 +64,7 @@ class DBLoader {
     }
     
     /**
-	 * @deprecated since version 0.2
+     * @deprecated since version 0.2
      * 
      * @param DBStorable $obj
      * @param array $keys
@@ -119,7 +119,7 @@ class DBLoader {
      * 
      * @return object[] массив объектов указанного класса, собранных из данных запроса
      */
-    public function loadListFromQuery($classname, $query, $keyColumn = '') {
+    public function loadListFromQuery(string $classname, string $query, string $keyColumn = ''): array {
         if (!class_exists($classname)) {
             throw new InvalidArgumentException();
         }
@@ -139,15 +139,15 @@ class DBLoader {
 	 * @param string $classPrefix
 	 * @return DBStorable
 	 */
-	public function fetchWithPrefix(DBStorable $object, array &$sourceRow, $classPrefix = '') {
-		$vars = array_keys(get_object_vars($object));
-		
-		foreach ($vars as $varName) {
-			if (array_key_exists($classPrefix . $varName, $sourceRow)) {
-				$object->fetchKey($varName, $sourceRow[$classPrefix . $varName]);
-			}
-		}
-		
-		return $object;
+	public function fetchWithPrefix(DBStorable $object, array &$sourceRow, string $classPrefix = '') {
+            $vars = array_keys(get_object_vars($object));
+
+            foreach ($vars as $varName) {
+                if (array_key_exists($classPrefix . $varName, $sourceRow)) {
+                    $object->fetchKey($varName, $sourceRow[$classPrefix . $varName]);
+                }
+            }
+
+            return $object;
 	}
 }

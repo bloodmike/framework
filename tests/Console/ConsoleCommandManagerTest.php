@@ -4,7 +4,7 @@ namespace Framework\TestCases\Command;
 
 use Framework\Command\Argument;
 use Framework\Command\Console\ConsoleCommandManager;
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 
 /**
  * Набор тестов менеджера консольных команд
@@ -13,20 +13,20 @@ use PHPUnit_Framework_TestCase;
  *
  * @author mkoshkin
  */
-class ConsoleCommandManagerTest extends PHPUnit_Framework_TestCase {
+class ConsoleCommandManagerTest extends TestCase {
 
     /**
      * Тестирует парсинг переданных через консоль аргументов
      *
      * @covers \Framework\Console\ConsoleCommandManager::parseArgs
      *
-     * @dataProvider dpParseArgs
+     * @dataProvider dp_parseArgs
      *
      * @param array $argv
      * @param array $Arguments
      * @param array $expectedData
      */
-    public function testParseArgs(array $argv, array $Arguments, array $expectedData) {
+    public function test_parseArgs(array $argv, array $Arguments, array $expectedData) {
         array_unshift($argv, 'index.php');
         $ConsoleCommandManager = new ConsoleCommandManager($argv);
         $ArgumentsData = $ConsoleCommandManager->parseArgs($Arguments);
@@ -36,7 +36,7 @@ class ConsoleCommandManagerTest extends PHPUnit_Framework_TestCase {
     /**
      * @return array данные для тест testParseArgs
      */
-    public function dpParseArgs() {
+    public static function dp_parseArgs() {
         return [
             [
                 [],

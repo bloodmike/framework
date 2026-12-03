@@ -15,27 +15,27 @@ class Container {
     /**
      * @var Config массив с конфигурацией инстанса
      */
-    protected $Config;
+    protected Config $Config;
     
     /**
      * @var array массив с конфигурацией сервисов, доступных через контейнер
      */
-    protected $services;
+    protected array $services;
     
     /**
      * @var array массив с объектами сервисов, лежащими в контейнере
      */
-    protected $instances;
+    protected array $instances;
 
     /**
      * @var array
      */
-    protected $customServices;
+    protected array $customServices;
     
-	/**
-	 * @var array хэшмэп с именами сервисов, которые установлены в контейнер через Container::set
-	 */
-    protected $customServiceNamesMap;
+    /**
+     * @var array хэшмэп с именами сервисов, которые установлены в контейнер через Container::set
+     */
+    protected array $customServiceNamesMap;
 	
     /**
      * @var static
@@ -44,10 +44,10 @@ class Container {
     
     /**
      * @param string $environment имя окружения
-	 * @param array|string $configSrc массив - параметры конфигурации, строка - путь к файлам конфигурации
-     * @param array|null $services массив с описанием служб (если null - описание берется из ./services.php)
+     * @param array|string $configSrc массив - параметры конфигурации, строка - путь к файлам конфигурации
+     * @param ?array $services массив с описанием служб (если null - описание берется из ./services.php)
      */
-    public function __construct($environment, $configSrc = './../config/', array $services = null) {
+    public function __construct(string $environment, $configSrc = './../config/', ?array $services = null) {
         if (is_string($configSrc)) {
             $configSrc = require_once($configSrc . $environment . '.php');
         }
@@ -73,7 +73,7 @@ class Container {
      *
      * @return self
      */
-    public static function create($environment, $configPath = './../config/', $servicesPath = './services.php') {
+    public static function create(string $environment, string $configPath = './../config/', string $servicesPath = './services.php'): self {
         return new self('', require_once($configPath . $environment . '.php'), require_once($servicesPath));
     }
 
@@ -92,7 +92,7 @@ class Container {
 	 * 
 	 * @param string $name имя сервиса
 	 */
-	private function saveCustomService($name) {
+	private function saveCustomService(string $name) {
 		$this->customServiceNamesMap[$name] = true;
 	}
 	
@@ -101,7 +101,7 @@ class Container {
 	 * 
 	 * @return bool существует ли в конфигурации сервис с указанным именем
 	 */
-	private function serviceExists($name) {
+	private function serviceExists(string $name): bool {
 		return array_key_exists($name, $this->services);
 	}
 	
@@ -112,7 +112,7 @@ class Container {
 	 * 
 	 * @throws RuntimeException если сервиса нет в конфигурации
 	 */
-	private function createServiceInfo($name) {
+	private function createServiceInfo(string $name): Info {
 		if (!$this->serviceExists($name)) {
 			throw new RuntimeException('Service [' . $name . '] not found');
 		}
@@ -127,7 +127,7 @@ class Container {
      * 
      * @throws RuntimeException если сервис не найден
      */
-    public function get($name) {
+    public function get(string $name) {
         if ($name == 'service_container') {
             return $this;
         } elseif ($name == 'service_config') {
@@ -139,21 +139,27 @@ class Container {
             
             $args = [];
             foreach ($ServiceInfo->getArguments() as $argName) {
-				$firstChar = mb_substr($argName, 0, 1);
-				
-                if ($firstChar == '@') {
-					// имя другого сервиса начинается с собачки
-                    $args[] = $this->get(ltrim($argName, '@'));
-                } elseif ($firstChar == '\\') {
-					// имя класса начинается со слэша
-					$args[] = $argName;
-				} elseif ($firstChar == '#') {
-					$args[] = mb_substr($argName, 1);
-				} elseif ($firstChar == '>') {
-                    // использовать файл в качестве источника параметров
-                    $args[] = require(mb_substr($argName, 1));
-                } else {
-                    $args[] = $this->getParameter($argName);
+                $firstChar = mb_substr($argName, 0, 1);
+		
+                switch ($firstChar) {
+                    case '@':
+                        // имя другого сервиса начинается с собачки
+                        $args[] = $this->get(ltrim($argName, '@'));
+                        break;
+                    case '\\':
+                        // имя класса начинается со слэша
+                        $args[] = $argName;
+                        break;
+                    case '#':
+                        $args[] = mb_substr($argName, 1);
+                        break;
+                    case '>':
+                        // использовать файл в качестве источника параметров
+                        $args[] = require(mb_substr($argName, 1));
+                        break;
+                    default:
+                        $args[] = $this->getParameter($argName);
+                        break;
                 }
             }
             
@@ -182,7 +188,7 @@ class Container {
      * 
      * @return bool существует ли указанный параметр конфигурации
      */
-    public function hasParameter($parameterName) {
+    public function hasParameter(string $parameterName): bool {
         return $this->Config->has($parameterName);
     }
     
@@ -194,7 +200,7 @@ class Container {
      * 
      * @throws InvalidArgumentException если указанного параметра нет в конфигурации
      */
-    public function getParameter($parameterName) {
+    public function getParameter(string $parameterName) {
         return $this->Config->get($parameterName);
     }
     
@@ -203,7 +209,7 @@ class Container {
      * 
      * @return bool инициализирован ли объект
      */
-    public function has($name) {
+    public function has(string $name): bool {
         return array_key_exists($name, $this->instances);
     }
     
@@ -216,7 +222,7 @@ class Container {
      * 
      * @return $this
      */
-    public function set($name, $value) {
+    public function set(string $name, $value) {
 		if ($this->serviceExists($name)) {
 			$this->saveCustomService($name);
 		}
@@ -228,7 +234,7 @@ class Container {
     /**
      * @return array данные о сервисах проекта
      */
-    public function getServicesInfo() {
+    public function getServicesInfo(): array {
         return $this->services;
     }
 }

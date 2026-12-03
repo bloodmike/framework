@@ -27,7 +27,7 @@ abstract class DBStorable {
      * @param DB $db 
      * @param bool $dmlResult результат выполнения запроса на вставку
      */
-    public function afterInsert(DB $db, $dmlResult) {
+    public function afterInsert(DB $db, bool $dmlResult) {
         
     }
     
@@ -35,19 +35,19 @@ abstract class DBStorable {
      * Должна возвращать имя таблицы с данными объекта
      * @return string имя таблицы
      */
-    abstract public function getTable();
+    abstract public function getTable(): string;
     
     /**
      * Получить список ключевых полей
      * @return array список имен ключевых полей таблицы
      */
-    abstract public function getKeyVars();
+    abstract public function getKeyVars(): array;
     
     /**
      * Получить поля объекта
      * @return array  список с именами полей объекта
      */
-    public function getVars() {
+    public function getVars(): array {
         return array_keys(get_class_vars(get_called_class()));
     }
     
@@ -57,7 +57,7 @@ abstract class DBStorable {
      * @return $this
      */
     public function fetch(array $data) {
-        if (count($data) > 0) {
+        if ($data) {
             foreach ($data as $k => $v) {
                 if (property_exists($this, $k)){
                     $this->fetchKey($k, $v);
@@ -72,7 +72,7 @@ abstract class DBStorable {
      * @param string $key поле объекта
      * @param string $value данные в виде строки, полученной при вызове serializeVar
      */
-    public function fetchKey($key, $value) {
+    public function fetchKey(string $key, string $value) {
         if (is_bool($this->$key)) {
             $this->$key = ((int)$value == 1);
         } elseif (is_array($this->$key)) {
@@ -93,7 +93,7 @@ abstract class DBStorable {
      *
      * @return string строка с сериализованными данными, должна правильно восстанавливаться методом fetchKey
      */
-    public function serializeVar($name, DB $db) {
+    public function serializeVar(string $name, DB $db): string {
         if (is_array($this->$name)) {
             return "'" . $db->real_escape_string(json_encode($this->$name, JSON_UNESCAPED_UNICODE)) . "'";
         } elseif (is_bool($this->$name)) {
@@ -110,7 +110,7 @@ abstract class DBStorable {
      *
      * @return static[] массив объектов класса
      */
-    public static function fetchList(array $list, $keepKeys = true) {
+    public static function fetchList(array $list, bool $keepKeys = true): array {
         $result = [];
         foreach ($list as $k => $row) {
             if ($keepKeys) {

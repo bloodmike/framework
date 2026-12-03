@@ -17,36 +17,36 @@ class FilterWrapper {
      * Фильтр, используемый для получения JOIN и WHERE частей запросов на выборку
      * @var Filter
      */
-    protected $filter = null;
+    protected Filter $filter = null;
     
     /**
      * Имя главной таблицы
      * @var string
      */
-    private $tableFull = '';
+    private string $tableFull = '';
     
     /**
      * Сокращение имени главной таблицы
      * @var string
      */
-    private $tableShort = '';
+    private string $tableShort = '';
     
     /**
      * Список сортировок, попадающих в ORDER BY
      * @var array
      */
-    protected $orderBy = [];
+    protected array $orderBy = [];
     
     /**
      * Кешировать ли запрос (дописывается SQL_NO_CACHE)
      * @var boolean
      */
-    private $sqlCaching = true;
+    private bool $sqlCaching = true;
     
     /**
      * @var DB
      */
-    private $db;
+    private DB $db;
     
     /**
      * 
@@ -54,7 +54,7 @@ class FilterWrapper {
      * @param string    $tableFull
      * @param string    $tableShort
      */
-    public function __construct(Filter $filter, $tableFull, $tableShort) {
+    public function __construct(Filter $filter, string $tableFull, string $tableShort) {
         $this->filter = $filter;
         $this->tableShort = (string)$tableShort;
         $this->tableFull = (string)$tableFull;
@@ -69,12 +69,11 @@ class FilterWrapper {
      * @param boolean   $asc         сортировать по возрастанию или по убыванию (<b>TRUE</b> и <b>FALSE</b> соответственно)
      * @return static       изменённый объект
      */
-    public function addOrderBy($column, $tableShort = '', $asc = true) {
+    public function addOrderBy(string $column, string $tableShort = '', bool $asc = true) {
         
-        if ($tableShort == "" || $tableShort == $this->tableShort) {
+        if ($tableShort === "" || $tableShort === $this->tableShort) {
             $ts = $this->tableShort;
-        }
-        else {
+        } else {
             $ts = $this->filter->getTableSmall($tableShort);
         }
         
@@ -87,7 +86,7 @@ class FilterWrapper {
      * @param string $rawColumn произвольный параметр сортировки (вставляется в запрос AS-IS)
      * @return FilterWrapper текущий объект
      */
-    public function addOrderByRaw($rawColumn) {
+    public function addOrderByRaw(string $rawColumn) {
         $this->orderBy[] = $rawColumn;
         return $this;
     }
@@ -105,16 +104,16 @@ class FilterWrapper {
      * Получить количество строк в таблице, удовлетворяющих условиям.
      * @return int количество найденных строк
      */
-    public function getCount() {
+    public function getCount(): int {
         return (int)$this->db->fetchOne("SELECT " . (!$this->sqlCaching ? 'SQL_NO_CACHE ' : '') . " COUNT(*) FROM " . $this->tableFull . " " . $this->tableShort . $this->filter->getJoins($this->tableShort) . $this->filter->getWhere($this->tableShort));
     }
     
     /**
      * Получить краткое название главной таблицы с данными
-	 * @final
+     * @final
      * @return string имя таблицы
      */
-    final public function getTableShort() {
+    final public function getTableShort(): string {
         return $this->tableShort;
     }
     
@@ -122,11 +121,11 @@ class FilterWrapper {
      * Получить массив данных по запросу с заданными условиями выборки и сортировки.
      * @param int $length размер выборки (0 - выбрать всё)
      * @param int $offset сколько строк пропустить (0 - выбирать с самого начала)
-	 * @param string $keyColumn см. \DB::fetchAll
+     * @param string $keyColumn см. \DB::fetchAll
      * @param array массив данных из таблицы по заданным условиям.
      */
-    public function fetchAll($length = 0, $offset = 0, $keyColumn = '') {
-		return $this->fetchColumns($this->tableShort . ".*", $length, $offset, $keyColumn);
+    public function fetchAll(int $length = 0, int $offset = 0, string $keyColumn = '') {
+        return $this->fetchColumns($this->tableShort . ".*", $length, $offset, $keyColumn);
     }
     
 	/**
@@ -137,7 +136,7 @@ class FilterWrapper {
 	 * @param string $keyColumn
 	 * @return array
 	 */
-	public function fetchColumns($select, $length = 0, $offset = 0, $keyColumn = '') {
+	public function fetchColumns(string $select, int $length = 0, int $offset = 0, string $keyColumn = ''): array {
 		return $this->db->fetchAll("SELECT " . (!$this->sqlCaching ? 'SQL_NO_CACHE ' : '') . $select . " FROM " . $this->tableFull . " " . $this->tableShort . $this->filter->getJoins($this->tableShort) . $this->filter->getWhere($this->tableShort) . (count($this->orderBy) > 0 ? " ORDER BY " . implode(', ', $this->orderBy) : "") . ($length > 0 ? ' LIMIT ' . $offset . "," . $length : ''), $keyColumn);
 	}
 		
@@ -150,7 +149,7 @@ class FilterWrapper {
      * @param int $offset сколько строк пропустить (0 - выбирать с самого начала)
      * @return array см. DB::fetchSingle
      */
-    public function fetchSingle($columnName, $tableName = "", $length = 0, $offset = 0) {
+    public function fetchSingle(string $columnName, string $tableName = "", int $length = 0, int $offset = 0): array {
         $ts = ($tableName != "" ? $tableName : $this->tableShort) . "." . $columnName;
         return $this->db->fetchSingle("SELECT " . (!$this->sqlCaching ? 'SQL_NO_CACHE ' : '') . $ts . " FROM " . $this->tableFull . " " . $this->tableShort . $this->filter->getJoins($this->tableShort) . $this->filter->getWhere($this->tableShort) . (count($this->orderBy) > 0 ? " ORDER BY " . implode(', ', $this->orderBy) : "") . ($length > 0 ? ' LIMIT ' . $offset . "," . $length : ''));
     }
@@ -170,7 +169,7 @@ class FilterWrapper {
      * @param boolean $val <b>FALSE</b> если требуется дописывать SQL_NO_CACHE
      * @return FilterWrapper текущий объект
      */
-    public function setSqlCaching($val) {
+    public function setSqlCaching(bool $val) {
         $this->sqlCaching = (bool)$val;
         return $this;
     }

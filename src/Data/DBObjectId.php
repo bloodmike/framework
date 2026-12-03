@@ -26,10 +26,10 @@ abstract class DBObjectId extends DBStorable implements BufferElementInterface {
      * @param DB $db
      * @param boolean $dmlResult результат выполнения запроса
      */
-    public function afterInsert(DB $db, $dmlResult) {
+    public function afterInsert(DB $db, bool $dmlResult) {
         if ($dmlResult === true && $this->id === null) {
             $this->id = $db->insert_id;
-		}
+        }
     }
     
     /**
@@ -44,15 +44,15 @@ abstract class DBObjectId extends DBStorable implements BufferElementInterface {
      * 
      * @return array
      */
-    public function getKeyVars() {
-        return array("id");
+    public function getKeyVars(): array {
+        return ["id"];
     }
     
     /**
      * 
      * @return array
      */
-    public function getVars() {
+    public function getVars(): array {
         $fields = get_class_vars(get_called_class());
         unset($fields['id']);
         return array_keys($fields);
@@ -63,7 +63,7 @@ abstract class DBObjectId extends DBStorable implements BufferElementInterface {
      * @return array
      */
     public function getHashKey() {
-        return $this->id;
+        return [$this->id];
     }
     
     /**

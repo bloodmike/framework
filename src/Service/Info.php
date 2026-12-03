@@ -20,10 +20,10 @@ class Info {
      */
     const FIELD_ARGS = 'args';
     
-	/**
-	 * Поле с классом-генератором сервиса
-	 */
-	const FIELD_GENERATOR_CLASS = 'generator_class';
+    /**
+     * Поле с классом-генератором сервиса
+     */
+    const FIELD_GENERATOR_CLASS = 'generator_class';
 	
     /**
      * Если создание объекта производится через вызов одного из методов класса - имя этого метода
@@ -33,29 +33,29 @@ class Info {
     /**
      * @var string 
      */
-    private $className;
+    private string $className;
     
-	/**
-	 * @var string
-	 */
-	private $generatorClassName;
+    /**
+     * @var string
+     */
+    private string $generatorClassName;
 	
     /**
      * @var string
      */
-    private $method;
+    private string $method;
     
     /**
      * @var string[]
      */
-    private $arguments;
+    private array $arguments;
     
     /**
      * @param array $info
      *
      * @throws InvalidArgumentException
      */
-    public function __construct($info) {
+    public function __construct(array $info) {
         if (!is_array($info)) {
             throw new InvalidArgumentException('Argument passed to ' . __CLASS__ . ' is not array');
         }
@@ -76,11 +76,11 @@ class Info {
             $this->arguments = $info[self::FIELD_ARGS];
         }
         
-		$this->generatorClassName = '';
-		if (array_key_exists(self::FIELD_GENERATOR_CLASS, $info)) {
-			$this->generatorClassName = $info[self::FIELD_GENERATOR_CLASS];
-		}
-		
+        $this->generatorClassName = '';
+        if (array_key_exists(self::FIELD_GENERATOR_CLASS, $info)) {
+                $this->generatorClassName = $info[self::FIELD_GENERATOR_CLASS];
+        }
+
         $this->method = '';
         if (array_key_exists(self::FIELD_METHOD, $info)) {
             $this->method = $info[self::FIELD_METHOD];
@@ -90,28 +90,28 @@ class Info {
     /**
      * @return string
      */
-    public function getClassName() {
+    public function getClassName(): string {
         return $this->className;
     }
     
-	/**
-	 * @return string
-	 */
-	public function getGeneratorClassName() {
-		return $this->generatorClassName;
-	}
+    /**
+     * @return string
+     */
+    public function getGeneratorClassName(): string {
+            return $this->generatorClassName;
+    }
 	
     /**
      * @return string
      */
-    public function getMethod() {
+    public function getMethod(): string {
         return $this->method;
     }
     
     /**
      * @return string[]
      */
-    public function getArguments() {
+    public function getArguments(): array {
         return $this->arguments;
     }
 }
