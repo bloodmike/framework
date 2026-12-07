@@ -17,19 +17,19 @@ class FilterWrapper {
      * Фильтр, используемый для получения JOIN и WHERE частей запросов на выборку
      * @var Filter
      */
-    protected Filter $filter = null;
+    protected Filter $filter;
     
     /**
      * Имя главной таблицы
      * @var string
      */
-    private string $tableFull = '';
+    private string $tableFull;
     
     /**
      * Сокращение имени главной таблицы
      * @var string
      */
-    private string $tableShort = '';
+    private string $tableShort;
     
     /**
      * Список сортировок, попадающих в ORDER BY
