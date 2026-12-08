@@ -196,13 +196,13 @@ class DB extends mysqli {
     /**
      * Получить первую строку данных по запросу
      * @param   string          $query запрос
-     * @return  array   ассоциативный массив с данными из первой строки таблицы или <b>NULL</b> при отсутствии данных или ошибке запроса
+     * @return  ?array   ассоциативный массив с данными из первой строки таблицы или <b>NULL</b> при отсутствии данных или ошибке запроса
      */
-    public function fetchRow(string $query): array {
+    public function fetchRow(string $query): ?array {
         $r = $this->select($query);
         if ($r->num_rows > 0) {
             return $r->fetch_assoc();
-		}
+        }
         
         return null;
     }
